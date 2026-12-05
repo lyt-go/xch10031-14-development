@@ -10,7 +10,11 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
 from app.routers import ROUTERS
+from app.services.packaging import ensure_scenario_data
 from app.store import store
+
+# 补齐装备批次分装特性依赖的东坡场景调度单/装备档案（对已有 SQLite 幂等）。
+ensure_scenario_data()
 
 app = FastAPI(title="林火防控指挥调度系统", version="1.0.0")
 
